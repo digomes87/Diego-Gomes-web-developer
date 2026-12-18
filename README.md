@@ -8,7 +8,7 @@ My personal portfolio. I've been writing software for close to 20 years — PHP 
 
 ## The site
 
-A single-page, content-driven portfolio: hero with stack search, about, work history, featured work, projects, the Play Series side projects, technical skills and contact. It has an EN / ES / IT language switcher in the top bar (persisted in `localStorage`), SEO structured data, sitemap and robots.txt, and Playwright browser tests for desktop and mobile that run in CI on every pull request.
+A single-page, content-driven portfolio: hero with stack search, about, work history, featured work, projects, the Play Series side projects, technical skills and contact. It has an EN / ES / IT / DE language switcher in the top bar (persisted in `localStorage`), SEO structured data, sitemap and robots.txt, and Playwright browser tests for desktop and mobile that run in CI on every pull request.
 
 ## What you'll find there
 

@@ -1,4 +1,11 @@
-.Ds_Store
+.DS_Store
 node_modules/
 test-results/
 playwright-report/
+.claude/
+.cursor/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+TASK.md
+PROGRESS.md

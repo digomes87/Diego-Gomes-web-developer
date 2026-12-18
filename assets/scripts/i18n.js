@@ -1,4 +1,4 @@
-// Client-side i18n for EN / ES / IT. Keys are whitespace-normalized English
+// Client-side i18n for EN / ES / IT / DE. Keys are whitespace-normalized English
 // strings taken from element text content; values are plain text unless they
 // contain markup, in which case they replace the element's innerHTML.
 (function () {
@@ -477,6 +477,7 @@
       btn.setAttribute('aria-pressed', String(active));
       btn.classList.toggle('is-active', active);
     });
+    document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }
 
   function init() {
