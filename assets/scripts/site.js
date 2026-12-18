@@ -1,6 +1,45 @@
 const MAX_SEARCH_RESULTS = 8;
 const MIN_QUERY_LENGTH = 2;
-const NO_MATCH_MESSAGE = 'No match yet. Try Kafka, Terraform or EKS.';
+
+const UI_TEXT = {
+  en: {
+    noMatch: 'No match yet. Try Kafka, Terraform or EKS.',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    project: 'Project',
+    experience: 'Experience',
+    sideProject: 'Side project',
+  },
+  es: {
+    noMatch: 'Sin coincidencias. Prueba Kafka, Terraform o EKS.',
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+    project: 'Proyecto',
+    experience: 'Experiencia',
+    sideProject: 'Proyecto personal',
+  },
+  it: {
+    noMatch: 'Nessun risultato. Prova Kafka, Terraform o EKS.',
+    openMenu: 'Apri menu',
+    closeMenu: 'Chiudi menu',
+    project: 'Progetto',
+    experience: 'Esperienza',
+    sideProject: 'Progetto personale',
+  },
+  de: {
+    noMatch: 'Keine Treffer. Versuche Kafka, Terraform oder EKS.',
+    openMenu: 'Menü öffnen',
+    closeMenu: 'Menü schließen',
+    project: 'Projekt',
+    experience: 'Erfahrung',
+    sideProject: 'Nebenprojekt',
+  },
+};
+
+function getUiText() {
+  const lang = document.documentElement.lang || 'en';
+  return UI_TEXT[lang] || UI_TEXT.en;
+}
 
 function initializeNavigation() {
   const toggle = document.querySelector('.nav-toggle');
@@ -8,15 +47,17 @@ function initializeNavigation() {
   if (!toggle || !menu) return;
 
   const setOpen = (isOpen) => {
+    const ui = getUiText();
     menu.classList.toggle('is-open', isOpen);
     toggle.setAttribute('aria-expanded', String(isOpen));
-    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', isOpen ? ui.closeMenu : ui.openMenu);
   };
 
   toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
   menu.addEventListener('click', (event) => {
     if (event.target.closest('a')) setOpen(false);
   });
+  document.addEventListener('langchange', () => setOpen(menu.classList.contains('is-open')));
 }
 
 function initializeActiveSection() {
@@ -46,22 +87,23 @@ function collectSkillEntries() {
   });
 }
 
-function collectTaggedEntries(itemSelector, titleSelector) {
+function collectTaggedEntries(itemSelector, titleSelector, sectionLabel) {
   return [...document.querySelectorAll(itemSelector)].flatMap((item) => {
     const title = item.querySelector(titleSelector).textContent;
     const anchor = `#${item.closest('section[id]').id}`;
     const tags = [...item.querySelectorAll('.tags li')].map((tag) => searchEntry(tag.textContent, title, anchor));
-    return [searchEntry(title, 'Open', anchor), ...tags];
+    return [searchEntry(title, sectionLabel, anchor), ...tags];
   });
 }
 
 function buildSearchIndex() {
+  const ui = getUiText();
   return [
     ...collectSkillEntries(),
-    ...collectTaggedEntries('.feature', 'h3'),
-    ...collectTaggedEntries('.job', '.job-title'),
-    ...collectTaggedEntries('.post', '.post-title'),
-    ...collectTaggedEntries('.side-project', 'h3'),
+    ...collectTaggedEntries('.feature', 'h3', ui.project),
+    ...collectTaggedEntries('.job', '.job-title', ui.experience),
+    ...collectTaggedEntries('.post', '.post-title', ui.project),
+    ...collectTaggedEntries('.side-project', 'h3', ui.sideProject),
   ];
 }
 
@@ -94,7 +136,7 @@ function renderMatch(entry) {
 function renderNoMatch() {
   const item = document.createElement('li');
   const message = document.createElement('p');
-  message.textContent = NO_MATCH_MESSAGE;
+  message.textContent = getUiText().noMatch;
   item.append(message);
   return item;
 }
@@ -110,7 +152,7 @@ function initializeStackSearch() {
   if (!form) return;
   const input = form.querySelector('input');
   const results = form.querySelector('[data-stack-results]');
-  const index = buildSearchIndex();
+  let index = buildSearchIndex();
 
   const update = () => {
     if (input.value.trim().length < MIN_QUERY_LENGTH) {
@@ -119,6 +161,11 @@ function initializeStackSearch() {
     }
     renderResults(results, findMatches(index, input.value));
   };
+
+  document.addEventListener('langchange', () => {
+    index = buildSearchIndex();
+    if (!results.hidden) update();
+  });
 
   input.addEventListener('input', update);
   form.addEventListener('submit', (event) => {

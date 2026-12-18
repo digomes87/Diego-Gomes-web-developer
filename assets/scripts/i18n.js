@@ -1,4 +1,4 @@
-// Client-side i18n for EN / ES / IT. Keys are whitespace-normalized English
+// Client-side i18n for EN / ES / IT / DE. Keys are whitespace-normalized English
 // strings taken from element text content; values are plain text unless they
 // contain markup, in which case they replace the element's innerHTML.
 (function () {
@@ -113,6 +113,7 @@
       'Trip patterns, distance-duration-fare relationships and trip-duration prediction on NYC taxi data with Apache Spark.': 'Patrones de viajes, relaciones distancia-duración-tarifa y predicción de duración en datos de taxis de Nueva York con Apache Spark.',
       'Full-text search engine from first principles: positional inverted index, BM25 with block-max WAND, memory-mapped index, checked with loom and Miri.': 'Buscador full-text desde primeros principios: índice invertido posicional, BM25 con block-max WAND, índice memory-mapped, verificado con loom y Miri.',
       'Small, domain-agnostic isometric engine in Rust: deterministic fixed-timestep loop, grid pathfinding and a pluggable renderer.': 'Motor isométrico pequeño y agnóstico de dominio en Rust: bucle de paso fijo determinista, pathfinding en cuadrícula y renderer conectable.',
+      'Classic 2D platformer in Rust (macroquad) with 9 worlds and 36 stages: headless simulation, procedural pixel art and a 3-channel chiptune PCM synthesizer.': 'Plataformas 2D clásico en Rust (macroquad) con 9 mundos y 36 niveles: simulación headless, pixel art procedural y sintetizador chiptune PCM de 3 canales.',
       'A system design game in the spirit of tower defense.': 'Un juego de diseño de sistemas al espíritu tower defense.',
       'Tower crane simulator with real pendulum physics in Three.js.': 'Simulador de grúa torre con física de péndulo real en Three.js.',
       'Musical maths game for children, answered on the beat.': 'Juego de mates musical para niños, respondiendo al ritmo.',
@@ -245,6 +246,7 @@
       'Trip patterns, distance-duration-fare relationships and trip-duration prediction on NYC taxi data with Apache Spark.': 'Pattern di corsa, relazioni distanza-durata-tariffa e predizione della durata sui dati dei taxi di New York con Apache Spark.',
       'Full-text search engine from first principles: positional inverted index, BM25 with block-max WAND, memory-mapped index, checked with loom and Miri.': 'Motore di ricerca full-text dai primi principi: indice invertito posizionale, BM25 con block-max WAND, indice memory-mapped, verificato con loom e Miri.',
       'Small, domain-agnostic isometric engine in Rust: deterministic fixed-timestep loop, grid pathfinding and a pluggable renderer.': 'Piccolo motore isometrico agnostico di dominio in Rust: loop a passo fisso deterministico, pathfinding su griglia e renderer plugabile.',
+      'Classic 2D platformer in Rust (macroquad) with 9 worlds and 36 stages: headless simulation, procedural pixel art and a 3-channel chiptune PCM synthesizer.': 'Platform 2D classico in Rust (macroquad) con 9 mondi e 36 livelli: simulazione headless, pixel art procedurale e sintetizzatore chiptune PCM a 3 canali.',
       'A system design game in the spirit of tower defense.': 'Un gioco di system design nello spirito dei tower defense.',
       'Tower crane simulator with real pendulum physics in Three.js.': 'Simulatore di gru a torre con fisica del pendolo reale in Three.js.',
       'Musical maths game for children, answered on the beat.': 'Gioco di matematica musicale per bambini, rispondendo a ritmo.',
@@ -378,6 +380,7 @@
       'Trip patterns, distance-duration-fare relationships and trip-duration prediction on NYC taxi data with Apache Spark.': 'Fahrtmuster, Beziehungen zwischen Distanz, Dauer und Tarif sowie Fahrtdauer-Vorhersage auf NYC-Taxidaten mit Apache Spark.',
       'Full-text search engine from first principles: positional inverted index, BM25 with block-max WAND, memory-mapped index, checked with loom and Miri.': 'Volltext-Suchmaschine aus ersten Prinzipien: positioneller invertierter Index, BM25 mit Block-Max-WAND, Memory-Mapped-Index, verifiziert mit loom und Miri.',
       'Small, domain-agnostic isometric engine in Rust: deterministic fixed-timestep loop, grid pathfinding and a pluggable renderer.': 'Kleine, domänenagnostische Isometrie-Engine in Rust: deterministische Fixed-Timestep-Schleife, Grid-Pathfinding und austauschbarer Renderer.',
+      'Classic 2D platformer in Rust (macroquad) with 9 worlds and 36 stages: headless simulation, procedural pixel art and a 3-channel chiptune PCM synthesizer.': 'Klassischer 2D-Platformer in Rust (macroquad) mit 9 Welten und 36 Levels: Headless-Simulation, prozedurale Pixel-Art und 3-Kanal-Chiptune-PCM-Synthesizer.',
       'A system design game in the spirit of tower defense.': 'Ein System-Design-Spiel im Geiste von Tower Defense.',
       'Tower crane simulator with real pendulum physics in Three.js.': 'Turmkran-Simulator mit echter Pendelphysik in Three.js.',
       'Musical maths game for children, answered on the beat.': 'Musikalisches Mathe-Spiel für Kinder, im Takt beantwortet.',
@@ -477,6 +480,7 @@
       btn.setAttribute('aria-pressed', String(active));
       btn.classList.toggle('is-active', active);
     });
+    document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }
 
   function init() {

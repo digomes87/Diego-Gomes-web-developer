@@ -8,14 +8,14 @@ My personal portfolio. I've been writing software for close to 20 years — PHP 
 
 ## The site
 
-A single-page, content-driven portfolio: hero with stack search, about, work history, featured work, projects, the Play Series side projects, technical skills and contact. It has an EN / ES / IT language switcher in the top bar (persisted in `localStorage`), SEO structured data, sitemap and robots.txt, and Playwright browser tests for desktop and mobile that run in CI on every pull request.
+A single-page, content-driven portfolio: hero with stack search, about, work history, featured work, projects, the Play Series side projects, technical skills and contact. It has an EN / ES / IT / DE language switcher in the top bar (persisted in `localStorage`), SEO structured data, sitemap and robots.txt, and Playwright browser tests for desktop and mobile that run in CI on every pull request.
 
 ## What you'll find there
 
 - **Current role** — real-time fraud detection at TCS for Itaú Bank (since Dec 2022): Kafka and Spark pipelines that score transactions as they happen, fraud services on EKS, FinOps that cut cloud costs, and more than R$5M in fraud avoided per year.
 - **Work history** — from first IT hire at a startup that grew to ~80 people, through Django full-stack years and cloud/SaaS architecture, to PyCoorp, nine years of my own consultancy.
 - **Featured project: SkyPulse** — real-time flight disruption and EU261 exposure platform for European air traffic: live ingestion, Delta Lake lakehouse, a fully tested EU261 rules engine, delay prediction served over FastAPI, all built on my own time and open source.
-- **Projects** — kflowctl (Go CLI/daemon/Kubernetes controller for Kafka consumer lag), QuantML (event-driven ETF NAV monitoring), NYC Taxi analytics with Spark, bees × climate analysis, a Rust full-text search engine (BM25, block-max WAND) and a small Rust isometric engine.
+- **Projects** — kflowctl (Go CLI/daemon/Kubernetes controller for Kafka consumer lag), QuantML (event-driven ETF NAV monitoring), NYC Taxi analytics with Spark, bees × climate analysis, a Rust full-text search engine (BM25, block-max WAND), a small Rust isometric engine (isogrid) and MarioRust (2D platformer in Rust/macroquad with procedural pixel art and synthesized chiptune audio).
 - **The Play Series** — weekend browser games held to the same habits as work (tests, CI, engine apart from UI): PlaySysDesigner, PlayGrua, PlayKids, PlayPiano, PlayDrive and PlayMate.
 - **Skills** — streaming and batch data (Kafka, Spark, Airflow, Iceberg, dbt), AWS in production, Go/Python/Rust/Java, DevSecOps, security and compliance, IaC.
 

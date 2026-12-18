@@ -160,3 +160,11 @@ test('language switcher translates the page and drops PT', async ({ page }) => {
   await page.locator('.utility-links [data-lang="en"]').click();
   await expect(page.locator('.nav-menu a[href="#skills"]')).toHaveText('Skills');
 });
+
+test('hero search updates messages when switching language', async ({ page }) => {
+  await page.goto('/');
+
+  await page.locator('.utility-links [data-lang="es"]').click();
+  await page.getByRole('searchbox').fill('cobol');
+  await expect(page.locator('[data-stack-results]')).toContainText('Sin coincidencias');
+});
