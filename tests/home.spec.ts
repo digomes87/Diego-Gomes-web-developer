@@ -64,6 +64,7 @@ test('profile does not name a target country and states remote availability', as
   const text = await page.locator('body').innerText();
 
   expect(text).not.toMatch(/Netherlands|Portugal|Amsterdam|Eindhoven|Piedmont/);
+  expect(text).not.toMatch(/20 years/i);
   expect(text).toContain('100% remote');
 });
 

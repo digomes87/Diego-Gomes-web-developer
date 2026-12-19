@@ -2,7 +2,7 @@
 
 ![Portfolio preview](assets/images/portfolio-preview.webp)
 
-My personal portfolio. I've been writing software for close to 20 years — PHP first, then Java, then Python — and today I build real-time fraud detection pipelines with Kafka and Spark for Itaú Bank at TCS, running on AWS EKS and kept lean with FinOps and Terraform. Day to day I work in Python, Go, SQL, Kafka, Spark, Airflow and AWS, and I'm steering towards Rust for data and backend infrastructure. I also ran my own consultancy, PyCoorp, from 2014 to 2023: cloud and software consulting, server administration and support, and programming courses.
+My personal portfolio. I build real-time fraud detection pipelines with Kafka and Spark for Itaú Bank at TCS, running on AWS EKS and kept lean with FinOps and Terraform. Day to day I work in Python, Go, SQL, Kafka, Spark, Airflow and AWS — building production tooling like kflowctl — while exploring Rust for high-performance data infrastructure. I also ran my own consultancy, PyCoorp, from 2014 to 2023: cloud and software consulting, Linux server administration and programming courses.
 
 **Live**: [digomes87.github.io/Diego-Gomes-web-developer](https://digomes87.github.io/Diego-Gomes-web-developer/)
 
